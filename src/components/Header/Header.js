@@ -15,7 +15,10 @@ import React from 'react'
 const Header = () => (
   <Container>
     <Div1>
-      <Link href="/">
+      <Link
+        href="/"
+        legacyBehavior
+        passHref>
         <a style={{ display: 'flex', alignItems: 'center', color: 'white' }}>
           <DiCssdeck size="3rem" /> <span>Portfolio</span>
         </a>
@@ -33,12 +36,18 @@ const Header = () => (
         </Link>
       </li> */}
       <li>
-        <Link href="#about">
+        <Link
+          href="#about"
+          legacyBehavior
+          passHref>
           <NavLink>About</NavLink>
         </Link>
       </li>
       <li>
-        <Link href="/blogs">
+        <Link
+          href="/blogs"
+          legacyBehavior
+          passHref>
           <NavLink>Blogs</NavLink>
         </Link>
       </li>

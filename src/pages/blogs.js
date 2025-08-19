@@ -18,7 +18,7 @@ const BlogHeader = styled.div`
 
 const BlogTitle = styled.h1`
   font-size: 2.5rem;
-  color: #333;
+  color: #fff;
   margin-bottom: 1rem;
 `
 

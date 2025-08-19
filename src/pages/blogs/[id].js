@@ -10,7 +10,7 @@ const BlogContainer = styled.div`
   max-width: 900px;
   margin: 0 auto;
   padding: 2rem;
-  background: #1a1a1a;
+  background: transparent;
   color: white;
   min-height: 100vh;
 
