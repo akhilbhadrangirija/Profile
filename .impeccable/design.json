@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-08-01T00:00:00.000Z",
+  "title": "Design System: Akhil BG — Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "paper": { "role": "neutral", "displayName": "Paper White", "canonical": "#ffffff", "tonalRamp": ["#1a1a1a", "#3a3a3a", "#5c5c5c", "#808080", "#a6a6a6", "#cccccc", "#e6e6e6", "#f5f5f5"] },
+      "paper-soft": { "role": "neutral", "displayName": "Soft Paper", "canonical": "#fafafa", "tonalRamp": ["#1a1a1a", "#3a3a3a", "#5c5c5c", "#808080", "#a6a6a6", "#cccccc", "#e6e6e6", "#f5f5f5"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#111111", "tonalRamp": ["#0d0d0d", "#1c1c1c", "#2e2e2e", "#444444", "#5c5c5c", "#7a7a7a", "#a0a0a0", "#c9c9c9"] },
+      "ink-soft": { "role": "neutral", "displayName": "Slate Secondary", "canonical": "#666666", "tonalRamp": ["#333333", "#424242", "#525252", "#666666", "#7d7d7d", "#999999", "#b3b3b3", "#cccccc"] },
+      "line": { "role": "neutral", "displayName": "Hairline", "canonical": "#eaeaea", "tonalRamp": ["#5c5c5c", "#707070", "#848484", "#989898", "#adadad", "#c2c2c2", "#d6d6d6", "#eaeaea"] },
+      "accent": { "role": "primary", "displayName": "Signal Blue", "canonical": "#2563eb", "tonalRamp": ["#1e3a8a", "#1e40af", "#1d4ed8", "#2563eb", "#3b82f6", "#60a5fa", "#93c5fd", "#bfdbfe"] },
+      "accent-ink": { "role": "primary", "displayName": "Deep Signal", "canonical": "#1d4ed8", "tonalRamp": ["#172554", "#1e3a8a", "#1e40af", "#1d4ed8", "#2563eb", "#3b82f6", "#60a5fa", "#93c5fd"] },
+      "accent-soft": { "role": "primary", "displayName": "Signal Wash", "canonical": "#eff4ff", "tonalRamp": ["#1e3a8a", "#1e40af", "#1d4ed8", "#2563eb", "#3b82f6", "#60a5fa", "#93c5fd", "#eff4ff"] },
+      "success": { "role": "secondary", "displayName": "Success Green", "canonical": "#16a34a", "tonalRamp": ["#14532d", "#15803d", "#16a34a", "#22c55e", "#4ade80", "#86efac", "#bbf7d0", "#dcfce7"] },
+      "night-bg": { "role": "neutral", "displayName": "Night Navy", "canonical": "#0b0f19", "tonalRamp": ["#05070c", "#0b0f19", "#131a2b", "#1e2638", "#2b364f", "#3d4a68", "#556389", "#7484ad"] },
+      "night-ink": { "role": "neutral", "displayName": "Night Ink", "canonical": "#f5f6fa", "tonalRamp": ["#7a7f8f", "#9aa0b0", "#b8bdcb", "#d3d6df", "#e6e8ee", "#f0f1f5", "#f5f6fa", "#ffffff"] },
+      "night-ink-soft": { "role": "neutral", "displayName": "Night Slate", "canonical": "#a3adc2", "tonalRamp": ["#5c6578", "#707a90", "#8691a9", "#a3adc2", "#b9c2d3", "#cfd6e3", "#e2e6ef", "#f0f2f7"] },
+      "night-line": { "role": "neutral", "displayName": "Night Hairline", "canonical": "#1e2638", "tonalRamp": ["#11141d", "#161b27", "#1e2638", "#29324a", "#36415c", "#475474", "#5c6b90", "#7686ad"] },
+      "night-accent-ink": { "role": "primary", "displayName": "Night Signal", "canonical": "#60a5fa", "tonalRamp": ["#1e3a8a", "#1e40af", "#1d4ed8", "#2563eb", "#3b82f6", "#60a5fa", "#93c5fd", "#bfdbfe"] },
+      "night-accent-soft": { "role": "primary", "displayName": "Night Wash", "canonical": "#16233f", "tonalRamp": ["#0c1426", "#101b32", "#16233f", "#1f3054", "#2b406c", "#3a5489", "#4f6daa", "#6b88c9"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero statement only; 600 weight, -0.035em tracking, capped under 6rem." },
+      "headline": { "displayName": "Headline", "purpose": "Section headings, centered, text-balance." },
+      "title": { "displayName": "Title", "purpose": "Card and timeline titles." },
+      "body": { "displayName": "Body", "purpose": "Paragraphs and descriptions at 1.75 line-height, <=75ch." },
+      "label": { "displayName": "Label", "purpose": "Dates, meta, micro-copy." }
+    },
+    "shadows": [
+      { "name": "soft", "value": "0 1px 2px rgba(17,17,17,0.04), 0 8px 24px rgba(17,17,17,0.06)", "purpose": "Resting cards and the contact form." },
+      { "name": "lift", "value": "0 1px 2px rgba(17,17,17,0.05), 0 16px 48px rgba(17,17,17,0.1)", "purpose": "Hover state on interactive cards and the floating hero evidence cards." }
+    ],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Hero entrance choreography." },
+      { "name": "float", "value": "infinite y-oscillation 7-9s easeInOut", "purpose": "Floating hero evidence cards." },
+      { "name": "hover-lift", "value": "translateY(-1px) + shadow-soft->lift, 0.2s", "purpose": "Interactive card state response." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one live action on a screen (View Projects, Send message).",
+      "html": "<button class=\"ds-btn-primary\">View Projects <svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; background: #2563eb; color: #ffffff; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 15px; font-weight: 600; padding: 14px 24px; border-radius: 999px; border: none; cursor: pointer; transition: opacity 0.2s ease, box-shadow 0.2s ease; } .ds-btn-primary:hover { opacity: 0.9; box-shadow: 0 1px 2px rgba(17,17,17,0.05), 0 16px 48px rgba(17,17,17,0.1); } .ds-btn-primary:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Honest secondary action (Request Resume, Visit Website).",
+      "html": "<button class=\"ds-btn-secondary\">Request Resume</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 8px; background: #ffffff; color: #111111; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 15px; font-weight: 600; padding: 14px 24px; border-radius: 999px; border: 1px solid #eaeaea; cursor: pointer; transition: background-color 0.2s ease, border-color 0.2s ease; } .ds-btn-secondary:hover { background: #fafafa; border-color: rgba(17,17,17,0.3); } .ds-btn-secondary:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Content tags: blog topics, project stack, skills. Content, never decoration.",
+      "html": "<span class=\"ds-chip\">Next.js</span>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; background: #fafafa; color: #666666; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 13px; font-weight: 500; padding: 6px 14px; border-radius: 999px; border: 1px solid #eaeaea; line-height: 1.4; }"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Resting card: flat with hairline border, lifts on hover.",
+      "html": "<div class=\"ds-card\"><p class=\"ds-card-title\">Frontend architecture</p><p class=\"ds-card-body\">Architecture and Core Web Vitals on launched products.</p></div>",
+      "css": ".ds-card { background: #ffffff; border: 1px solid #eaeaea; border-radius: 16px; padding: 24px; box-shadow: 0 1px 2px rgba(17,17,17,0.04), 0 8px 24px rgba(17,17,17,0.06); transition: box-shadow 0.3s ease, transform 0.3s ease; } .ds-card:hover { transform: translateY(-4px); box-shadow: 0 1px 2px rgba(17,17,17,0.05), 0 16px 48px rgba(17,17,17,0.1); } .ds-card-title { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; color: #111111; margin: 0 0 4px; } .ds-card-body { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 15px; line-height: 1.6; color: #666666; margin: 0; }"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Contact form field; hairline border, blue focus border.",
+      "html": "<label class=\"ds-field\"><span>Name</span><input class=\"ds-input\" type=\"text\" placeholder=\"Your name\" /></label>",
+      "css": ".ds-field { display: block; font-family: ui-sans-serif, system-ui, sans-serif; } .ds-field > span { display: block; font-size: 14px; font-weight: 500; color: #111111; margin-bottom: 6px; } .ds-input { width: 100%; background: #ffffff; color: #111111; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 15px; padding: 12px 16px; border-radius: 16px; border: 1px solid #eaeaea; transition: border-color 0.2s ease; box-sizing: border-box; } .ds-input::placeholder { color: rgba(102,102,102,0.7); } .ds-input:focus { outline: none; border-color: #2563eb; } .ds-input:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }"
+    },
+    {
+      "name": "Nav Link",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Sticky header link; darkens on hover, blue on focus.",
+      "html": "<nav><a class=\"ds-nav-link\" href=\"#projects\">Work</a> <a class=\"ds-nav-link\" href=\"#contact\">Contact</a></nav>",
+      "css": ".ds-nav-link { color: #666666; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 14px; font-weight: 500; text-decoration: none; padding: 8px 12px; transition: color 0.2s ease; } .ds-nav-link:hover { color: #111111; } .ds-nav-link:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; border-radius: 2px; }"
+    },
+    {
+      "name": "Floating Evidence Card",
+      "kind": "custom",
+      "refersTo": "button-primary",
+      "description": "Hero's signature: a browser mockup with window chrome, address bar, illustrative job cards and a Curated pill; satellites float.",
+      "html": "<div class=\"ds-evidence\"><div class=\"ds-evidence-bar\"><span class=\"ds-dot\" style=\"background:#FF5F57\"></span><span class=\"ds-dot\" style=\"background:#FEBC2E\"></span><span class=\"ds-dot\" style=\"background:#28C840\"></span><span class=\"ds-evidence-url\">foundersarehiring.com</span></div><div class=\"ds-evidence-head\"><span>Hiring on FAH</span><span class=\"ds-evidence-pill\">Curated</span></div><div class=\"ds-evidence-job\"><p>Senior Frontend Engineer</p><p>Remote · Full-time</p></div><div class=\"ds-evidence-job\"><p>Product Designer</p><p>Remote · Full-time</p></div></div>",
+      "css": ".ds-evidence { background: #ffffff; border: 1px solid #eaeaea; border-radius: 16px; box-shadow: 0 1px 2px rgba(17,17,17,0.05), 0 16px 48px rgba(17,17,17,0.1); overflow: hidden; width: 320px; font-family: ui-sans-serif, system-ui, sans-serif; } .ds-evidence-bar { display: flex; align-items: center; gap: 6px; padding: 12px 16px; border-bottom: 1px solid #eaeaea; } .ds-dot { width: 10px; height: 10px; border-radius: 999px; } .ds-evidence-url { flex: 1; background: #fafafa; border-radius: 6px; padding: 6px 12px; font-size: 12px; color: #666666; margin-left: 8px; } .ds-evidence-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 16px 8px; font-size: 14px; font-weight: 600; color: #111111; } .ds-evidence-pill { background: #eff4ff; color: #1d4ed8; font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: 999px; } .ds-evidence-job { margin: 0 16px 10px; padding: 12px; background: #fafafa; border: 1px solid #eaeaea; border-radius: 12px; } .ds-evidence-job p:first-child { margin: 0; font-size: 13px; font-weight: 500; color: #111111; } .ds-evidence-job p:last-child { margin: 2px 0 0; font-size: 11px; color: #666666; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Quiet Launchpad",
+    "overview": "A single white surface carrying one clear statement, proof of launched work, and a way to reach out — nothing decorative in between. This portfolio treats the visitor as a founder or client who needs to make a decision fast, so the system is engineered for legibility, restraint, and evidence. Every element either states a fact, shows shipped work, or invites contact; anything that merely dresses the page is rejected at the craft-floor level.\n\nDensity is low and generous: wide gutters, one idea per section, large type with tight tracking, and hairlines doing the structural work instead of color blocks. The one color that speaks — Signal Blue — appears rarely and always marks something live: the availability dot, the primary CTA, focused states, the timeline pins. Depth is tonal (white paper on soft paper) with two soft shadow roles that appear only on hover or on the floating evidence cards; the page is flat at rest.",
+    "keyCharacteristics": [
+      "One-page persuasive landing: thesis → proof → reach-out, all findable on a single scroll.",
+      "White ground with hairline borders; a single accent used at rarity.",
+      "Large, tight-tracked Geist display type; weight carries hierarchy, not size gymnastics.",
+      "Tonal layering + two soft shadow roles; flat at rest, shadows only as state response.",
+      "Pill-shaped buttons and chips; 16–24px card radii; 1px hairline borders.",
+      "Motion authored exactly once (hero entrance + floating cards); reduced-motion honored.",
+      "Honest evidence: illustrative previews labeled, resume requests via email, no fake counters."
+    ],
+    "rules": [
+      { "name": "The Rarity Rule", "body": "Signal Blue covers at most a few percent of any screen. Its scarcity is what makes the primary CTA and the live dot meaningful; when a screen shows too much accent, the accent is broken.", "section": "colors" },
+      { "name": "The Honesty Rule", "body": "Every UI mockup is a labeled illustration. Never render fabricated counters, testimonials, or live status claims.", "section": "colors" },
+      { "name": "The No-Kicker Rule", "body": "No eyebrow or uppercase kicker above any heading. The heading is the first thing a section says; a decorative label above it is a template tell and is banned at the craft floor.", "section": "typography" },
+      { "name": "The Flat-By-Default Rule", "body": "Shadows are a state response or a floating-object cue, never ambient page decoration. A card at rest is flat with a hairline; it lifts only on hover.", "section": "elevation" }
+    ],
+    "dos": [
+      "Keep Paper White dominant; alternate bands with Soft Paper only for section rhythm.",
+      "Use Signal Blue at rarity — primary CTA, live dot, focus rings, timeline pins.",
+      "Caption every UI preview as illustrative; real products link out and speak for themselves.",
+      "Use Geist weights and tight negative tracking for display hierarchy; keep body at 1.75 line-height.",
+      "Use pill buttons, 16–24px card radii, and hairline borders as the structural grammar.",
+      "Keep motion to the hero entrance + floating cards, and honor prefers-reduced-motion."
+    ],
+    "donts": [
+      "Render tech-chip strips or stack marquees in the hero or as page decoration — the stack lives in the Skills grid and project cards.",
+      "Use a dark developer-template hero or any dark theme as the default presentation.",
+      "Place an eyebrow/kicker above any heading.",
+      "Fabricate metrics, live counters, testimonials, or screenshots presented as real.",
+      "Use progress bars or rating bars for skills.",
+      "Animate every section with an identical entrance; one authored moment only.",
+      "Introduce secondary accent colors or gradient-drenched surfaces; the world is white, ink, and one blue."
+    ]
+  }
+}
