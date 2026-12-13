@@ -16,6 +16,7 @@ export function ProductHunt() {
         <div className="mx-auto mt-12 grid max-w-4xl gap-5 sm:grid-cols-2">
           {productHunt.map((launch) => (
             <a
+                key={launch.name}
                 href={launch.href}
                 target="_blank"
                 rel="noopener noreferrer"

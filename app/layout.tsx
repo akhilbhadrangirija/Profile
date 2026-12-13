@@ -21,17 +21,20 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL('https://profile-six-jet.vercel.app/'),
   title: {
-    default: `${identity.name} — Frontend Engineer & Product Builder`,
+    default: `${identity.name} — Senior Frontend Engineer & Product Builder`,
     template: `%s — ${identity.name}`,
   },
   description:
-    "Frontend engineer and product builder. I build fast, beautiful, high-performance web experiences — from launched products like FoundersAreHiring and StoryBee to polished, product-first interfaces.",
+    "Senior Frontend Engineer with 6+ years building production apps in React, Next.js and TypeScript, including FoundersAreHiring, StoryBee, Pixlist, Swaiva and Forknfolio.",
   keywords: [
     'Akhil BG',
     'Frontend Engineer',
     'React',
     'Next.js',
     'TypeScript',
+    'React Server Components',
+    'Frontend Architecture',
+    'AI Products',
     'Product Design',
     'Portfolio',
   ],
@@ -40,14 +43,14 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: 'https://profile-six-jet.vercel.app/',
     siteName: `${identity.name} Portfolio`,
-    title: `${identity.name} — Frontend Engineer & Product Builder`,
+    title: `${identity.name} — Senior Frontend Engineer & Product Builder`,
     description:
-      'I build fast, beautiful, high-performance web experiences. Open to remote opportunities.',
+      'Senior Frontend Engineer building fast React and Next.js products, AI apps included. Open to remote opportunities.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${identity.name} — Frontend Engineer & Product Builder`,
-    description: 'I build fast, beautiful, high-performance web experiences.',
+    title: `${identity.name} — Senior Frontend Engineer & Product Builder`,
+    description: 'Senior Frontend Engineer building fast React and Next.js products.',
   },
   robots: {
     index: true,
@@ -92,7 +95,7 @@ export default function RootLayout({
               '@context': 'https://schema.org',
               '@type': 'Person',
               name: identity.fullName,
-              jobTitle: 'Frontend Engineer & Product Builder',
+              jobTitle: 'Senior Frontend Engineer',
               email: `mailto:${identity.email}`,
               url: 'https://profile-six-jet.vercel.app/',
               sameAs: [identity.socials.github, identity.socials.linkedin],

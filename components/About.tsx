@@ -2,13 +2,13 @@
 
 import Image from 'next/image'
 import { Check } from 'lucide-react'
-import { identity } from '@/lib/data'
+import { education, identity } from '@/lib/data'
 
 const aboutPoints = [
-  '6+ years building scalable web applications',
-  'Launched products on Product Hunt',
-  'Frontend architecture and Core Web Vitals',
-  'Product-minded: design, performance, and business impact',
+  '6+ years shipping production React and Next.js apps',
+  'Core Web Vitals improved ~30% across three products',
+  'Test coverage raised from ~35% to ~65%',
+  'AI-enabled web and mobile products, from LLMs to on-device models',
 ]
 
 export function About() {
@@ -34,7 +34,7 @@ export function About() {
             </div>
             <div className="absolute -bottom-4 -right-4 rounded-2xl border border-line bg-surface px-4 py-3 shadow-lift">
               <p className="text-xs text-ink-soft">Now</p>
-              <p className="text-sm font-semibold text-ink">Frontend Developer</p>
+              <p className="text-sm font-semibold text-ink">Senior Frontend Engineer</p>
             </div>
           </div>
         </div>
@@ -44,17 +44,16 @@ export function About() {
             I turn complex ideas into intuitive product experiences.
           </h2>
           <p className="mt-5 text-[1.05rem] leading-relaxed text-ink-soft">
-            I&apos;m a Frontend Engineer with 6+ years of experience building scalable
-            web applications with React, Next.js, TypeScript, and modern frontend
-            technologies. I enjoy transforming complex ideas into intuitive user
-            experiences while working closely with designers, backend engineers, and
-            product teams.
+            I&apos;m a Senior Frontend Engineer at Lightrains Technolabs, where I lead
+            frontend architecture for a cross-functional product team. I work on
+            component systems, API-driven apps, performance and automated testing, and I
+            work closely with designers, backend engineers and product managers.
           </p>
           <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">
-            I&apos;ve contributed to successful startup products, launched applications
-            on Product Hunt, optimized performance, and built user-centric interfaces
-            that scale. Outside development, I enjoy product design, photography,
-            fitness, and exploring emerging technologies.
+            I also build my own products: Swaiva, a privacy-first health app running
+            Gemma on-device, and Forknfolio, a multi-tenant restaurant SaaS. Outside
+            development, I enjoy product design, photography, fitness, and exploring
+            emerging technologies.
           </p>
           <ul className="mt-7 grid gap-3 sm:grid-cols-2">
             {aboutPoints.map((point) => (
@@ -66,6 +65,30 @@ export function About() {
               </li>
             ))}
           </ul>
+          <dl className="mt-8 grid gap-4 border-t border-line pt-6 sm:grid-cols-2">
+            {education.map((item) => (
+              <div key={item.title}>
+                <dt className="text-sm font-semibold text-ink">
+                  {item.href ? (
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline decoration-line underline-offset-4 hover:decoration-ink"
+                    >
+                      {item.title}
+                    </a>
+                  ) : (
+                    item.title
+                  )}
+                </dt>
+                <dd className="mt-0.5 text-sm text-ink-soft">
+                  {item.org}
+                  {item.period ? ` · ${item.period}` : ' · Certificate'}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>

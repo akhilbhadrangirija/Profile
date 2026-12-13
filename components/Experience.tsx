@@ -10,7 +10,7 @@ export function Experience() {
       <div className="container-page">
         <SectionHeading
           title="A track record of shipping"
-          description="From startup teams to client projects — architecture, performance, and product collaboration."
+          description="From client projects to leading frontend for a product team: architecture, performance, testing and delivery."
         />
 
         <div className="mx-auto mt-14 max-w-3xl">
@@ -28,7 +28,7 @@ export function Experience() {
                   <span className="text-sm font-medium text-accent-ink">{job.period}</span>
                 </div>
                 <p className="mt-0.5 text-sm font-medium text-ink-soft">{job.role}</p>
-                <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+                <ul className="mt-4 grid gap-2.5">
                   {job.highlights.map((highlight) => (
                     <li key={highlight} className="flex items-start gap-2 text-sm text-ink-soft">
                       <ArrowRight size={14} className="mt-1 shrink-0 text-accent-ink" aria-hidden="true" />

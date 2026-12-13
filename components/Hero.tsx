@@ -53,7 +53,7 @@ export function Hero() {
             transition={{ duration: 0.6, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
             className="mt-6 text-balance text-[2.6rem] font-semibold leading-[1.04] tracking-[-0.035em] text-ink sm:text-6xl lg:text-[4.25rem]"
           >
-            Frontend Engineer
+            Senior Frontend Engineer
             <br />
             <span className="text-ink-soft">&amp; Product Builder.</span>
           </motion.h1>
@@ -64,9 +64,9 @@ export function Hero() {
             transition={{ duration: 0.6, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
             className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft md:text-xl"
           >
-            Hi, I&apos;m {identity.name}. I build fast, beautiful, high-performance web
-            experiences — from Product Hunt launches to polished product UI that people
-            love to use.
+            Hi, I&apos;m {identity.name}. For 6+ years I&apos;ve built fast, production
+            web apps with React, Next.js and TypeScript, and lately AI-enabled web and
+            mobile products that real people use every day.
           </motion.p>
 
           <motion.div

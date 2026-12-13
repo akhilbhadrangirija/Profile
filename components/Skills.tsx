@@ -1,10 +1,10 @@
 'use client'
 
-import { Code2, Layers, Server, Wrench } from 'lucide-react'
+import { Brain, Code2, Layers, Server, Smartphone } from 'lucide-react'
 import { SectionHeading } from '@/components/SectionHeading'
 import { skillGroups } from '@/lib/data'
 
-const icons = [Code2, Layers, Server, Wrench]
+const icons = [Code2, Layers, Server, Brain, Smartphone]
 
 export function Skills() {
   return (
@@ -15,7 +15,7 @@ export function Skills() {
           description="Categorized by where they fit in the build — no progress bars, just what I reach for."
         />
 
-        <div className="mx-auto mt-14 grid max-w-5xl gap-5 sm:grid-cols-2">
+        <div className="mx-auto mt-14 grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {skillGroups.map((group, i) => {
             const Icon = icons[i % icons.length]
             return (

@@ -1,13 +1,13 @@
 export const identity = {
   name: 'Akhil BG',
   fullName: 'Akhil Bhadran G',
-  role: 'Frontend Engineer & Product Builder',
+  role: 'Senior Frontend Engineer & Product Builder',
   location: 'Trivandrum, India',
   availability: 'Open to Remote Opportunities',
   email: 'iamakhilbg@gmail.com',
   socials: {
     github: 'https://github.com/akhilbhadrangirija',
-    linkedin: 'https://www.linkedin.com/in/akhil-b-g-598708189/',
+    linkedin: 'https://www.linkedin.com/in/akhilbg/',
   },
 }
 
@@ -15,6 +15,7 @@ export type Project = {
   id: string
   title: string
   tag?: string
+  metric?: string
   description: string
   responsibilities?: string[]
   href: string
@@ -29,33 +30,88 @@ export const featuredProjects: Project[] = [
     id: 'foundersarehiring',
     title: 'FoundersAreHiring',
     tag: 'Product Hunt Launch',
+    metric: '~1,000 daily visitors',
     description:
-      'A curated hiring platform connecting startup founders with talented candidates through a modern and intuitive experience.',
+      'A curated hiring platform connecting startup founders with candidates, with role-specific AI screening and built-in messaging.',
     responsibilities: [
-      'Frontend architecture',
-      'Responsive UI',
-      'Performance optimization',
-      'Component architecture',
-      'Design implementation',
+      '~1.8s LCP on key pages',
+      'AI screening workflows',
+      'Built-in messaging',
+      'Rendering & image delivery tuning',
     ],
     href: 'https://foundersarehiring.com/',
-    stack: ['Next.js', 'React', 'TypeScript'],
+    stack: ['Next.js', 'React', 'TypeScript', 'AI Screening'],
   },
   {
     id: 'storybee',
     title: 'StoryBee',
     tag: 'Product Hunt Launch',
+    metric: '~10,000 monthly users',
     description:
-      'An AI-powered storytelling platform that lets people create beautiful visual stories using artificial intelligence.',
+      'An AI storytelling platform for generating illustrated stories and audio. I led the frontend architecture across creation and playback.',
     responsibilities: [
-      'React architecture',
-      'Next.js',
-      'AI integration',
-      'Tailwind UI',
-      'Responsive design',
+      'Frontend architecture lead',
+      'Streaming, progressive UI',
+      'First content in ~3 seconds',
+      'OpenAI, Firebase & ElevenLabs',
     ],
     href: 'https://storybee.app/',
-    stack: ['Next.js', 'AI', 'Tailwind UI'],
+    stack: ['Next.js', 'React', 'OpenAI', 'Firebase', 'ElevenLabs'],
+  },
+  {
+    id: 'pixlist',
+    title: 'Pixlist',
+    tag: 'Shopify App',
+    description:
+      'A Shopify app that generates AI product imagery for merchants, built on asynchronous jobs that survive worker restarts.',
+    responsibilities: [
+      'Persistent async job states',
+      'Retry and recovery',
+      'Shopify auth & Admin API',
+      'Credentials encrypted with AWS KMS',
+    ],
+    href: 'https://pixlist.app/',
+    stack: ['React', 'TypeScript', 'Node.js', 'Shopify Admin API', 'AWS'],
+  },
+  {
+    id: 'swaiva',
+    title: 'Swaiva',
+    tag: 'Google Buildathon',
+    description:
+      'A privacy-first personal health memory app. It imports lab reports, extracts data on-device, and answers questions with cited sources.',
+    responsibilities: [
+      'Encrypted local-first storage',
+      'On-device Gemma via LiteRT-LM',
+      'ML Kit OCR & PII scrubbing',
+      'Consent-gated, de-identified cloud AI',
+    ],
+    href: 'https://swaiva.com/',
+    stack: ['Flutter', 'Riverpod', 'SQLite', 'Gemma', 'Gemini', 'Firebase'],
+  },
+  {
+    id: 'forknfolio',
+    title: 'Forknfolio',
+    tag: 'Independent SaaS',
+    description:
+      'A multi-tenant digital menu SaaS with separate customer, manager, waiter and API apps, designed and built solo.',
+    responsibilities: [
+      'QR table access & guest ordering',
+      'Real-time orders over SSE',
+      'Fastify + PostgreSQL + Drizzle',
+      'Docker, Nginx & SSL on a VPS',
+    ],
+    href: 'https://forknfolio.com/',
+    stack: ['Next.js', 'TypeScript', 'Fastify', 'PostgreSQL', 'Docker'],
+  },
+]
+
+export const alsoBuilt = [
+  {
+    title: 'NFT Marketplace',
+    metric: '100,000+ monthly unique visitors',
+    description:
+      'Built from scratch: Web3 wallet integrations, real-time listings over WebSockets and end-to-end transaction flows.',
+    stack: ['Next.js', 'React', 'Web3', 'WebSockets'],
   },
 ]
 
@@ -103,45 +159,88 @@ export const additionalProjects: Project[] = [
 export const experience = [
   {
     company: 'Lightrains Technolabs',
-    role: 'Frontend Developer',
+    role: 'Senior Frontend Engineer',
     period: '2020 — Present',
     highlights: [
-      'Built scalable React applications',
-      'Led frontend architecture',
-      'Improved Core Web Vitals',
-      'Collaborated with product teams',
-      'Built a travel itinerary platform',
+      'Led frontend architecture for a 7-person team, shipping 20+ features across three products',
+      'Built 40+ reusable, accessible components, cutting feature time by ~25–30%',
+      'Improved Core Web Vitals ~30%: LCP 3.4s → 2.4s, initial JS 620 KB → 430 KB',
+      'Raised test coverage from ~35% to ~65%, with ~35–40% fewer regressions',
+      'Set frontend standards and helped move releases from monthly to biweekly',
+      'Resolved 15+ high-priority production issues and mentored two junior engineers',
     ],
   },
   {
     company: 'Freelance',
-    role: 'Full Stack Web Developer',
-    period: '2019 — Present',
+    role: 'Web Developer',
+    period: '2019 — 2020',
     highlights: [
-      'React websites and SEO',
-      'Authentication flows',
-      'Maps and payments integration',
-      'Node backend integration',
+      'Delivered 15+ responsive websites and web apps for founders',
+      'Integrated payments, auth, maps and third-party APIs across 10+ projects',
+      'Managed production deployments on Vercel and Netlify',
     ],
+  },
+]
+
+export const education = [
+  {
+    title: 'B.Tech in Mechanical Engineering',
+    org: 'Kerala University',
+    period: '2014 — 2018',
+  },
+  {
+    title: 'Fundamentals of Building AI Agents',
+    org: 'Coursera',
+    href: 'https://coursera.org/share/1e9d2fe466fd961e90f96ad479f5bdaa',
   },
 ]
 
 export const skillGroups = [
   {
     title: 'Frontend',
-    skills: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'Redux'],
+    skills: [
+      'React',
+      'Next.js 15',
+      'React Server Components',
+      'TypeScript',
+      'JavaScript (ES6+)',
+      'Tailwind CSS',
+      'shadcn/ui',
+    ],
   },
   {
-    title: 'Styling',
-    skills: ['Tailwind', 'CSS', 'Bootstrap', 'Material UI'],
+    title: 'Architecture & Quality',
+    skills: [
+      'Design systems',
+      'Headless / API-driven',
+      'SSR · SSG · ISR',
+      'Core Web Vitals',
+      'Jest',
+      'Vitest',
+      'Cypress',
+      'Playwright',
+    ],
   },
   {
-    title: 'Backend',
-    skills: ['Node.js', 'Express', 'MongoDB', 'Mongoose', 'Passport.js'],
+    title: 'Backend & Data',
+    skills: [
+      'Node.js',
+      'Fastify',
+      'PostgreSQL',
+      'SQLite',
+      'Drizzle ORM',
+      'REST APIs',
+      'WebSockets',
+      'SSE',
+    ],
   },
   {
-    title: 'Tools',
-    skills: ['Git', 'GitHub', 'Vercel', 'REST APIs', 'Agile'],
+    title: 'Cloud & AI',
+    skills: ['AWS EC2 & KMS', 'Docker', 'Nginx', 'Vercel', 'OpenAI', 'Gemini', 'Gemma', 'LiteRT-LM'],
+  },
+  {
+    title: 'Mobile',
+    skills: ['Flutter', 'Dart', 'Riverpod', 'go_router', 'Android', 'Firebase'],
   },
 ]
 

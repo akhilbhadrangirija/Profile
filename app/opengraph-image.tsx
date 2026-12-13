@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og'
 import { identity } from '@/lib/data'
 
-export const alt = `${identity.name} — Frontend Engineer & Product Builder`
+export const alt = `${identity.name} — Senior Frontend Engineer & Product Builder`
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -43,7 +43,7 @@ export default function OgImage() {
             display: 'flex',
           }}
         >
-          Frontend Engineer
+          Senior Frontend Engineer
           <br />
           <span style={{ color: '#93c5fd' }}>&amp; Product Builder.</span>
         </div>
@@ -55,8 +55,8 @@ export default function OgImage() {
             display: 'flex',
           }}
         >
-          I build fast, beautiful, high-performance web experiences. Shipped
-          FoundersAreHiring &amp; StoryBee on Product Hunt.
+          6+ years of React, Next.js &amp; TypeScript. Shipped StoryBee,
+          FoundersAreHiring, Pixlist &amp; more.
         </div>
       </div>
     ),
