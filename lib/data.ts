@@ -21,6 +21,7 @@ export type Project = {
   href: string
   stack: string[]
   image?: string
+  role?: string
   featured?: boolean
   source?: string
 }
@@ -28,6 +29,8 @@ export type Project = {
 export const featuredProjects: Project[] = [
   {
     id: 'foundersarehiring',
+    image: '/images/projects/foundersarehiring.jpg',
+    role: 'Frontend Engineer',
     title: 'FoundersAreHiring',
     tag: 'Product Hunt Launch',
     metric: '~1,000 daily visitors',
@@ -44,6 +47,8 @@ export const featuredProjects: Project[] = [
   },
   {
     id: 'storybee',
+    image: '/images/projects/storybee.jpg',
+    role: 'Frontend Architecture Lead',
     title: 'StoryBee',
     tag: 'Product Hunt Launch',
     metric: '~10,000 monthly users',
@@ -60,6 +65,8 @@ export const featuredProjects: Project[] = [
   },
   {
     id: 'pixlist',
+    image: '/images/projects/pixlist.jpg',
+    role: 'Full-stack Engineer',
     title: 'Pixlist',
     tag: 'Shopify App',
     description:
@@ -75,6 +82,8 @@ export const featuredProjects: Project[] = [
   },
   {
     id: 'swaiva',
+    image: '/images/projects/swaiva.jpg',
+    role: 'Mobile & AI Engineer',
     title: 'Swaiva',
     tag: 'Google Buildathon',
     description:
@@ -90,6 +99,8 @@ export const featuredProjects: Project[] = [
   },
   {
     id: 'forknfolio',
+    image: '/images/projects/forknfolio.jpg',
+    role: 'Solo Designer & Engineer',
     title: 'Forknfolio',
     tag: 'Independent SaaS',
     description:
@@ -102,6 +113,23 @@ export const featuredProjects: Project[] = [
     ],
     href: 'https://forknfolio.com/',
     stack: ['Next.js', 'TypeScript', 'Fastify', 'PostgreSQL', 'Docker'],
+  },
+  {
+    id: 'rost',
+    image: '/images/projects/rost.jpg',
+    role: 'Designer & Engineer',
+    title: 'røst.',
+    tag: 'Café Website',
+    description:
+      'The website for røst., a specialty coffee café: a rotating coffee line-up with tasting notes, a grill menu, coffee omakase and desk bookings.',
+    responsibilities: [
+      'Live coffee line-up with origin details',
+      'Real-time parking availability',
+      'WhatsApp booking for omakase & desks',
+      'Video hero and scroll motion',
+    ],
+    href: 'https://rostxldn.com/',
+    stack: ['Next.js', 'React', 'TypeScript'],
   },
 ]
 
@@ -265,4 +293,68 @@ export const productHunt = [
     href: 'https://storybee.app/',
     blurb: 'AI-powered visual storytelling',
   },
+]
+
+export const timeline = [
+  {
+    period: '2020 — Now',
+    title: 'Senior Frontend Engineer at Lightrains Technolabs',
+    description:
+      'Leading frontend architecture for a 7-person team: 20+ features across three products, 40+ reusable components and ~30% better Core Web Vitals.',
+    mark: 'L',
+  },
+  {
+    period: '2019 — 2020',
+    title: 'Freelance Web Developer',
+    description:
+      'Delivered 15+ responsive websites and web apps for founders, with payments, auth, maps and third-party APIs.',
+    mark: 'F',
+  },
+  {
+    period: '2014 — 2018',
+    title: 'B.Tech in Mechanical Engineering, Kerala University',
+    description:
+      'Trained as an engineer first: systems thinking I still bring to frontend architecture.',
+    mark: 'K',
+  },
+  {
+    period: 'Certificate',
+    title: 'Fundamentals of Building AI Agents, Coursera',
+    description: 'Agent design patterns, tool use and evaluation for LLM-powered products.',
+    mark: 'C',
+  },
+]
+
+export const services = [
+  {
+    title: 'Frontend Architecture',
+    tags: ['Next.js & RSC', 'Design Systems', 'Core Web Vitals'],
+    description:
+      'I set up the foundations teams build on: component libraries, rendering strategy, testing and performance budgets that keep products fast as they grow.',
+  },
+  {
+    title: 'AI Product Engineering',
+    tags: ['LLM Workflows', 'Streaming UI', 'On-device Models'],
+    description:
+      'From streaming story generation to on-device health models, I turn AI capabilities into interfaces people actually trust and enjoy.',
+  },
+  {
+    title: 'Full-stack Product Builds',
+    tags: ['Fastify & Postgres', 'Flutter', 'Docker & AWS'],
+    description:
+      'When a product needs one person from idea to launch, I design, build and deploy it end to end, then keep it running.',
+  },
+]
+
+export const tools = [
+  { name: 'React & Next.js', note: 'Production apps since 2019', level: 95, mark: 'Re', tint: '#61dafb' },
+  { name: 'TypeScript', note: 'Typed everything, end to end', level: 90, mark: 'TS', tint: '#3178c6' },
+  { name: 'Node.js & Fastify', note: 'APIs, jobs and real-time', level: 80, mark: 'No', tint: '#5fa04e' },
+  { name: 'Flutter', note: 'Local-first mobile apps', level: 70, mark: 'Fl', tint: '#42a5f5' },
+  { name: 'Tailwind CSS', note: 'Design systems at speed', level: 92, mark: 'Tw', tint: '#38bdf8' },
+]
+
+export const impact = [
+  { value: 10, suffix: 'k+', label: 'Monthly users on StoryBee' },
+  { value: 30, suffix: '%', label: 'Core Web Vitals improvement' },
 ]

@@ -1,19 +1,25 @@
 import type { Metadata, Viewport } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
-import { Header } from '@/components/Header'
-import { Footer } from '@/components/Footer'
+import { Inter, Space_Grotesk, Geist_Mono } from 'next/font/google'
 import { ThemeProvider } from '@/components/ThemeProvider'
+import { Shell } from '@/components/site/Shell'
 import { identity } from '@/lib/data'
 import './globals.css'
 
-const geist = Geist({
-  variable: '--font-geist',
+const inter = Inter({
+  variable: '--font-inter',
   subsets: ['latin'],
   display: 'swap',
 })
 
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
+const display = Space_Grotesk({
+  variable: '--font-grotesk',
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  display: 'swap',
+})
+
+const mono = Geist_Mono({
+  variable: '--font-code',
   subsets: ['latin'],
   display: 'swap',
 })
@@ -62,8 +68,8 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#0b0f19' },
+    { media: '(prefers-color-scheme: light)', color: '#0f0f0f' },
+    { media: '(prefers-color-scheme: dark)', color: '#0f0f0f' },
   ],
 }
 
@@ -77,14 +83,14 @@ export default function RootLayout({
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}`,
+            __html: `try{var d=document.documentElement;if(localStorage.getItem('theme')==='light')d.classList.add('light');var a=localStorage.getItem('accent');if(a)d.style.setProperty('--accent',a)}catch(e){}`,
           }}
         />
       </head>
-      <body className={`${geist.variable} ${geistMono.variable} font-sans`}>
+      <body className={`${inter.variable} ${display.variable} ${mono.variable} font-sans`}>
         <a
           href="#main"
-          className="sr-only rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-surface focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60]"
+          className="sr-only rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-on-accent focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60]"
         >
           Skip to content
         </a>
@@ -110,23 +116,8 @@ export default function RootLayout({
             }),
           }}
         />
-        <div
-          style={{ display: 'none' }}
-          aria-hidden="true"
-          dangerouslySetInnerHTML={{
-            __html: `<!--! IMPECCABLE CONTRACT -->
-<!--! THESIS: Akhil is a product-minded engineer who ships launched products, not a template developer. This refuses the generic dark developer portfolio with tech chips and a "hire me" banner. -->
-<!--! OWN-WORLD: White and near-white ground (#FFFFFF/#FAFAFA), near-black ink (#111111) with #666666 secondary, one restrained #2563EB accent, hairline #EAEAEA borders, soft shadows, large radii, Geist type with tight-tracked display headings, subtle single-accent motion. -->
-<!--! STORY: A founder or client lead understands in one line that Akhil builds products people love, sees proof in launched work, and reaches out. -->
-<!--! FIRST VIEWPORT: White hero with a large display statement, supporting line, availability + location, primary "View Projects" and secondary "Request Resume" (a real resume PDF is pending, so the CTA is an honest email request), and a floating product-evidence panel of browser and UI cards. -->
-<!--! FORM: Brief-pinned premium-minimal (Apple/Linear/Vercel/Stripe grammar); the concept-seed roll was superseded by the user's binding design direction in PRODUCT.md. -->
-<!--! FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md -->`,
-          }}
-        />
         <ThemeProvider>
-          <Header />
-          <main id="main">{children}</main>
-          <Footer />
+          <Shell>{children}</Shell>
         </ThemeProvider>
       </body>
     </html>

@@ -1,82 +1,52 @@
-import Link from 'next/link'
-import { Mail } from 'lucide-react'
-import { GithubIcon, LinkedinIcon } from '@/components/BrandIcons'
-import { identity } from '@/lib/data'
+'use client'
 
-const navLinks = [
-  { label: 'About', href: '#about' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Blog', href: '/blogs' },
-  { label: 'Contact', href: '#contact' },
-]
+import { motion } from 'framer-motion'
+import { Logo } from '@/components/site/Logo'
+import { Reveal } from '@/components/site/motion'
+import { identity } from '@/lib/data'
 
 export function Footer() {
   return (
-    <footer className="border-t border-line bg-surface-soft">
-      <div className="container-page py-12">
-        <div className="flex flex-col items-center gap-8 md:flex-row md:items-start md:justify-between">
-          <div className="text-center md:text-left">
-            <Link
-              href="#top"
-              className="inline-flex items-baseline gap-1 text-lg font-semibold tracking-tight text-ink"
-            >
-              <span>Akhil</span>
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-              <span className="text-ink-soft">BG</span>
-            </Link>
-            <p className="mt-2 max-w-xs text-sm leading-relaxed text-ink-soft">
-              Frontend Engineer &amp; Product Builder. Building fast, beautiful web
-              experiences.
-            </p>
-          </div>
+    <footer className="py-[72px]">
+      <Reveal>
+        <blockquote className="font-serif text-[1.5rem] leading-snug text-ink-72 sm:text-[1.7rem]">
+          “Make it work, make it right, make it fast.”
+        </blockquote>
+        <p className="mt-2 text-right font-serif text-[1.2rem] text-ink-56">Kent Beck</p>
+      </Reveal>
+      <div className="mt-12 h-px bg-line" />
 
-          <nav aria-label="Footer" className="flex flex-wrap justify-center gap-x-6 gap-y-2">
-            {navLinks.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                className="text-sm font-medium text-ink-soft transition-colors hover:text-ink"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
-
-          <div className="flex items-center gap-2">
-            <a
-              href={identity.socials.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub"
-              className="rounded-full border border-line bg-surface p-2.5 text-ink-soft transition-colors hover:text-ink"
-            >
-              <GithubIcon aria-hidden="true" />
-            </a>
-            <a
-              href={identity.socials.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              className="rounded-full border border-line bg-surface p-2.5 text-ink-soft transition-colors hover:text-ink"
-            >
-              <LinkedinIcon aria-hidden="true" />
-            </a>
-            <a
-              href={`mailto:${identity.email}`}
-              aria-label="Email"
-              className="rounded-full border border-line bg-surface p-2.5 text-ink-soft transition-colors hover:text-ink"
-            >
-              <Mail size={18} aria-hidden="true" />
-            </a>
-          </div>
+      <div className="relative mt-12 overflow-hidden">
+        <div className="flex items-center justify-between gap-4">
+          <motion.p
+            className="font-display text-[4.5rem] font-medium leading-none tracking-[-0.05em] text-ink-72 sm:text-[6.5rem]"
+            initial={{ opacity: 0, y: 40, filter: 'blur(12px)' }}
+            whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            viewport={{ once: true }}
+            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {identity.name}
+          </motion.p>
+          <a href="#top" aria-label="Back to top" className="glass hidden h-16 w-16 shrink-0 items-center justify-center rounded-full text-ink-72 transition-transform duration-500 hover:-rotate-12 sm:flex">
+            <Logo size={30} />
+          </a>
         </div>
-
-        <p className="mt-10 border-t border-line pt-6 text-center text-xs text-ink-soft">
-          © {new Date().getFullYear()} {identity.fullName}. Built with Next.js, Tailwind
-          CSS &amp; Framer Motion.
-        </p>
+        <div className="mt-2 flex items-end justify-between gap-4">
+          <p className="pb-3 text-sm leading-relaxed text-ink-56">
+            All rights reserved
+            <br />© {new Date().getFullYear()} {identity.name} Portfolio
+          </p>
+          <motion.p
+            className="text-stroke font-display text-[5rem] font-normal leading-[0.85] tracking-[-0.04em] sm:text-[8rem]"
+            initial={{ opacity: 0, x: 40 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1.2, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+            aria-hidden="true"
+          >
+            Folio
+          </motion.p>
+        </div>
       </div>
     </footer>
   )

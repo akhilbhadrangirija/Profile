@@ -37,11 +37,11 @@ export default async function BlogPostPage({ params }: Props) {
   }
 
   return (
-    <div className="pt-28 pb-24">
-      <div className="container-page max-w-3xl">
+    <div className="pb-12 pt-14 lg:pt-20">
+      <div>
         <Link
           href="/blogs"
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-ink hover:underline"
+          className="glass inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium text-ink transition-colors hover:text-accent-text"
         >
           <ArrowLeft size={15} aria-hidden="true" />
           All posts
@@ -49,10 +49,10 @@ export default async function BlogPostPage({ params }: Props) {
 
         <article className="mt-8">
           <header>
-            <h1 className="text-balance text-3xl font-semibold leading-tight tracking-[-0.03em] text-ink sm:text-4xl">
+            <h1 className="text-balance font-display text-[2.2rem] font-normal leading-tight tracking-[-0.03em] text-ink sm:text-[2.7rem]">
               {blog.title}
             </h1>
-            <div className="mt-5 flex flex-wrap items-center gap-3 text-sm text-ink-soft">
+            <div className="mt-5 flex flex-wrap items-center gap-3 text-sm text-ink-56">
               <span className="font-medium text-ink">{blog.author}</span>
               <span aria-hidden="true">•</span>
               <span>{blog.date}</span>
@@ -62,7 +62,7 @@ export default async function BlogPostPage({ params }: Props) {
                 {blog.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-full bg-surface-soft px-3 py-1 text-xs font-medium text-ink-soft"
+                    className="rounded-full bg-line px-3 py-1 text-xs font-medium text-ink-72"
                   >
                     {tag}
                   </span>
@@ -81,12 +81,12 @@ export default async function BlogPostPage({ params }: Props) {
           <hr className="mt-12 border-line" />
 
           <div className="mt-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-            <p className="text-sm text-ink-soft">
+            <p className="text-sm text-ink-56">
               Written by {identity.fullName}
             </p>
             <Link
               href={`mailto:${identity.email}?subject=Re:%20${encodeURIComponent(blog.title)}`}
-              className="inline-flex items-center gap-1.5 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-surface transition-opacity hover:opacity-85"
+              className="accent-pill inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-medium"
             >
               Reply to {identity.name.split(' ')[0]}
             </Link>
