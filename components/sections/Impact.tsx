@@ -1,7 +1,7 @@
 'use client'
 
 import { ChartNoAxesColumn } from 'lucide-react'
-import { Placeholder } from '@/components/site/Placeholder'
+import Image from 'next/image'
 import { CountUp, Reveal, RevealWords, SectionTag } from '@/components/site/motion'
 import { identity, impact } from '@/lib/data'
 
@@ -27,7 +27,15 @@ export function Impact() {
           </dl>
         </div>
         <Reveal delay={0.1} className="glass rounded-[24px] p-1">
-          <Placeholder tone="clay" label="Workspace photo" className="aspect-[4/4.2] rounded-[20px]" />
+          <div className="relative aspect-[4/4.2] overflow-hidden rounded-[20px] bg-card">
+            <Image
+              src="/images/workspace.webp"
+              alt="Working late at a desk lit by an orange lamp"
+              fill
+              sizes="(min-width: 1024px) 320px, 100vw"
+              className="object-cover object-[35%_center]"
+            />
+          </div>
         </Reveal>
       </div>
 

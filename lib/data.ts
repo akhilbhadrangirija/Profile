@@ -328,18 +328,30 @@ export const timeline = [
 export const services = [
   {
     title: 'Frontend Architecture',
+    images: [
+      { src: '/images/services/frontend-1.webp', alt: 'A monitor showing a dashboard layout on a dark desk lit by an orange lamp' },
+      { src: '/images/services/frontend-2.webp', alt: 'Close-up of hands typing on a keyboard in orange light' },
+    ],
     tags: ['Next.js & RSC', 'Design Systems', 'Core Web Vitals'],
     description:
       'I set up the foundations teams build on: component libraries, rendering strategy, testing and performance budgets that keep products fast as they grow.',
   },
   {
     title: 'AI Product Engineering',
+    images: [
+      { src: '/images/services/ai-1.webp', alt: 'A laptop showing an AI interface beside a notebook of flow diagrams' },
+      { src: '/images/services/ai-2.webp', alt: 'A phone on a dark table glowing with an orange gradient' },
+    ],
     tags: ['LLM Workflows', 'Streaming UI', 'On-device Models'],
     description:
       'From streaming story generation to on-device health models, I turn AI capabilities into interfaces people actually trust and enjoy.',
   },
   {
     title: 'Full-stack Product Builds',
+    images: [
+      { src: '/images/services/fullstack-1.webp', alt: 'A laptop and a small home server on a desk at night' },
+      { src: '/images/services/fullstack-2.webp', alt: 'A hand-drawn system architecture diagram with a pen' },
+    ],
     tags: ['Fastify & Postgres', 'Flutter', 'Docker & AWS'],
     description:
       'When a product needs one person from idea to launch, I design, build and deploy it end to end, then keep it running.',

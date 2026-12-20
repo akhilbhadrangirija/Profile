@@ -1,18 +1,13 @@
 'use client'
 
+import Image from 'next/image'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useState } from 'react'
 import { Layers, Minus, Plus } from 'lucide-react'
-import { Placeholder, type PlaceholderTone } from '@/components/site/Placeholder'
 import { Reveal, SectionTag } from '@/components/site/motion'
 import { services } from '@/lib/data'
 
 const ease = [0.22, 1, 0.36, 1] as const
-const tonePairs: [PlaceholderTone, PlaceholderTone][] = [
-  ['slate', 'sage'],
-  ['ink', 'clay'],
-  ['sage', 'slate'],
-]
 
 export function Services() {
   const [open, setOpen] = useState(0)
@@ -55,15 +50,23 @@ export function Services() {
                   >
                     <div className="pb-9">
                       <div className="grid grid-cols-2 gap-3">
-                        {tonePairs[i % tonePairs.length].map((tone, j) => (
+                        {s.images.map((img, j) => (
                           <motion.div
-                            key={tone}
+                            key={img.src}
                             className="glass rounded-[22px] p-1"
                             initial={{ y: 20, opacity: 0, filter: 'blur(6px)' }}
                             animate={{ y: 0, opacity: 1, filter: 'blur(0px)' }}
                             transition={{ duration: 0.7, delay: 0.1 + j * 0.08, ease }}
                           >
-                            <Placeholder tone={tone} label={j === 0 ? 'Case visual' : 'Detail shot'} className="aspect-[4/3] rounded-[18px]" />
+                            <div className="relative aspect-[4/3] overflow-hidden rounded-[18px] bg-card">
+                              <Image
+                                src={img.src}
+                                alt={img.alt}
+                                fill
+                                sizes="(min-width: 1024px) 340px, 50vw"
+                                className="object-cover"
+                              />
+                            </div>
                           </motion.div>
                         ))}
                       </div>
