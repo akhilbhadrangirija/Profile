@@ -37,8 +37,8 @@ export default async function BlogPostPage({ params }: Props) {
   }
 
   return (
-    <div className="pb-12 pt-14 lg:pt-20">
-      <div>
+    <div className="pb-8 pt-16 lg:pt-24">
+      <div className="mx-auto max-w-[720px]">
         <Link
           href="/blogs"
           className="glass inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium text-ink transition-colors hover:text-accent-text"
@@ -49,7 +49,7 @@ export default async function BlogPostPage({ params }: Props) {
 
         <article className="mt-8">
           <header>
-            <h1 className="text-balance font-display text-[2.2rem] font-normal leading-tight tracking-[-0.03em] text-ink sm:text-[2.7rem]">
+            <h1 className="text-balance font-display text-[2.4rem] font-normal leading-[1.08] tracking-[-0.035em] text-ink sm:text-[3.4rem]">
               {blog.title}
             </h1>
             <div className="mt-5 flex flex-wrap items-center gap-3 text-sm text-ink-56">

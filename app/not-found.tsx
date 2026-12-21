@@ -3,9 +3,9 @@ import { ArrowLeft } from 'lucide-react'
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-[70vh] flex-col items-start justify-center pt-16">
-      <p className="font-mono text-sm text-accent-text">404</p>
-      <h1 className="mt-4 font-display text-[2.6rem] font-normal tracking-[-0.03em] text-ink">
+    <div className="flex min-h-[70vh] flex-col items-center justify-center pt-16 text-center">
+      <p className="text-stroke font-display text-[7rem] font-normal leading-none tracking-[-0.05em] sm:text-[10rem]">404</p>
+      <h1 className="mt-6 font-display text-[2.6rem] font-normal tracking-[-0.03em] text-ink">
         This page doesn&apos;t exist.
       </h1>
       <p className="mt-4 max-w-md text-ink-56">

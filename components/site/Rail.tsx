@@ -69,7 +69,7 @@ function Clock() {
 const iconBtn =
   'glass glass-blur flex h-10 w-10 items-center justify-center rounded-full text-ink-40 transition-colors hover:text-ink'
 
-function AccentPicker() {
+export function AccentPicker() {
   const { accent, setAccent } = useTheme()
   const [open, setOpen] = useState(false)
   return (
@@ -102,7 +102,7 @@ function AccentPicker() {
   )
 }
 
-function ThemeButton() {
+export function ThemeButton() {
   const { light, toggle } = useTheme()
   return (
     <button type="button" onClick={toggle} className={iconBtn} aria-label={light ? 'Switch to dark mode' : 'Switch to light mode'}>
