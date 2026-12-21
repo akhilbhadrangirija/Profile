@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion'
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Sparkles } from 'lucide-react'
 import { SectionTag } from '@/components/site/motion'
 import { useWorkFocus } from '@/components/site/Shell'
@@ -47,7 +47,7 @@ function WorkCard({
     <motion.article
       style={{ scale, top: `calc(88px + ${index * PEEK}px)` }}
       className={`origin-top rounded-[24px] bg-[var(--bg)] lg:sticky ${
-        last ? 'pb-4 lg:pb-0' : 'mb-12 lg:mb-[42vh]'
+        last ? 'pb-4 lg:pb-0' : 'mb-12 lg:mb-0'
       }`}
       onMouseEnter={() => set(index)}
       onMouseLeave={() => set(null)}
@@ -103,14 +103,19 @@ export function Work() {
       {/* All cards share one parent so each sticky card stays put while the next slides over it */}
       <div ref={stackRef} className="mt-8">
         {featuredProjects.map((p, i) => (
-          <WorkCard
-            key={p.id}
-            project={p}
-            index={i}
-            total={featuredProjects.length}
-            progress={scrollYProgress}
-            desktop={desktop}
-          />
+          <Fragment key={p.id}>
+            <WorkCard
+              project={p}
+              index={i}
+              total={featuredProjects.length}
+              progress={scrollYProgress}
+              desktop={desktop}
+            />
+            {/* Scroll room as a sibling, not a margin: a sticky card's margin
+                counts against its container and would push it up early. The
+                last spacer lets the final card land and hold. */}
+            <div aria-hidden="true" className="hidden h-[42vh] lg:block" />
+          </Fragment>
         ))}
       </div>
     </section>
